@@ -1,5 +1,5 @@
 diff --git a/node_modules/@angular/compiler-cli/package.json b/node_modules/@angular/compiler-cli/package.json
-index 4708164..8b900ab 100755
+index de4a07a..c77f7d4 100755
 --- a/node_modules/@angular/compiler-cli/package.json
 +++ b/node_modules/@angular/compiler-cli/package.json
 @@ -8,6 +8,7 @@

@@ -1,14 +1,10 @@
 {
   "devDependencies": {
-    "@angular/compiler": "21.2.20",
-    "@angular/compiler-cli": "21.2.20",
-    "@babel/core": "7.16.0",
-    "@rollup/plugin-babel": "^6.0.4",
-    "@rollup/plugin-node-resolve": "^15.3.0",
+    "@angular/compiler": "22.3.3",
+    "@angular/compiler-cli": "22.3.3",
+    "@babel/core": "8.1.0",
     "baseline-browser-mapping": "^2.9.14",
     "caniuse-lite": "^1.0.30001764",
-    "rollup": "^4.28.1",
-    "rollup-plugin-dts": "^6.1.1",
-    "typescript": "^5.7.2"
+    "typescript": "~6.0.3"
   }
 }
