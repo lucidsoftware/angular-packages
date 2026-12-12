@@ -1,11 +1,11 @@
 diff --git a/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs b/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs
-index 4275b25..273b1b5 100755
+index 0714c5e..83a71e6 100755
 --- a/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs
 +++ b/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs
-@@ -633,14 +633,18 @@ i0.ɵɵngDeclareClassMetadata({
+@@ -281,15 +281,20 @@ i0.ɵɵngDeclareClassMetadata({
    }]
  });
- 
+
 -var HydrationFeatureKind;
 -(function (HydrationFeatureKind) {
 -  HydrationFeatureKind[HydrationFeatureKind["NoHttpTransferCache"] = 0] = "NoHttpTransferCache";
@@ -13,36 +13,39 @@ index 4275b25..273b1b5 100755
 -  HydrationFeatureKind[HydrationFeatureKind["I18nSupport"] = 2] = "I18nSupport";
 -  HydrationFeatureKind[HydrationFeatureKind["EventReplay"] = 3] = "EventReplay";
 -  HydrationFeatureKind[HydrationFeatureKind["IncrementalHydration"] = 4] = "IncrementalHydration";
+-  HydrationFeatureKind[HydrationFeatureKind["NoIncrementalHydration"] = 5] = "NoIncrementalHydration";
 -})(HydrationFeatureKind || (HydrationFeatureKind = {}));
 +const HydrationFeatureKind = {
 +  NoHttpTransferCache: 0,
 +  HttpTransferCacheOptions: 1,
 +  I18nSupport: 2,
 +  EventReplay: 3,
-+  IncrementalHydration: 4
++  IncrementalHydration: 4,
++  NoIncrementalHydration: 5
 +};
 +HydrationFeatureKind[HydrationFeatureKind.NoHttpTransferCache] = 'NoHttpTransferCache';
 +HydrationFeatureKind[HydrationFeatureKind.HttpTransferCacheOptions] = 'HttpTransferCacheOptions';
 +HydrationFeatureKind[HydrationFeatureKind.I18nSupport] = 'I18nSupport';
 +HydrationFeatureKind[HydrationFeatureKind.EventReplay] = 'EventReplay';
 +HydrationFeatureKind[HydrationFeatureKind.IncrementalHydration] = 'IncrementalHydration';
++HydrationFeatureKind[HydrationFeatureKind.NoIncrementalHydration] = 'NoIncrementalHydration';
  function hydrationFeature(ɵkind, ɵproviders = [], ɵoptions = {}) {
    return {
      ɵkind,
 diff --git a/node_modules/@angular/platform-browser/types/_browser-chunk.d.ts b/node_modules/@angular/platform-browser/types/_browser-chunk.d.ts
-index c6421ce..ac271c2 100755
+index f4b674c..903620a 100755
 --- a/node_modules/@angular/platform-browser/types/_browser-chunk.d.ts
 +++ b/node_modules/@angular/platform-browser/types/_browser-chunk.d.ts
 @@ -5,7 +5,7 @@
   */
- 
+
  import * as i0 from '@angular/core';
 -import { PlatformRef, Type, ApplicationConfig, ApplicationRef, StaticProvider, Provider } from '@angular/core';
 +import { PlatformRef, Type, ApplicationConfig, ApplicationRef, StaticProvider, Provider, Injector } from '@angular/core';
  import * as i1 from '@angular/common';
- 
+
  /**
-@@ -115,7 +115,7 @@ declare function provideProtractorTestingSupport(): Provider[];
+@@ -117,7 +117,7 @@ declare function provideProtractorTestingSupport(options?: {
   *
   * @publicApi
   */
@@ -52,18 +55,18 @@ index c6421ce..ac271c2 100755
   * Exports required infrastructure for all Angular apps.
   * Included by default in all Angular apps created with the CLI
 diff --git a/node_modules/@angular/platform-browser/types/testing.d.ts b/node_modules/@angular/platform-browser/types/testing.d.ts
-index a048b1e..5b91d09 100755
+index 9542efe..e6cedf0 100755
 --- a/node_modules/@angular/platform-browser/types/testing.d.ts
 +++ b/node_modules/@angular/platform-browser/types/testing.d.ts
 @@ -5,7 +5,7 @@
   */
- 
+
  import * as i0 from '@angular/core';
 -import { StaticProvider, PlatformRef } from '@angular/core';
 +import { StaticProvider, PlatformRef, Injector } from '@angular/core';
- import { BrowserModule } from './_browser-chunk.js';
+ import { BrowserModule } from './platform-browser.js';
  import '@angular/common';
- 
+
 @@ -14,7 +14,7 @@ import '@angular/common';
   *
   * @publicApi

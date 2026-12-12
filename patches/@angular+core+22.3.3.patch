@@ -1,11 +1,11 @@
 diff --git a/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs b/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs
-index 829e0d0..7115a94 100755
+index 0b51700..34a1c84 100755
 --- a/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs
 +++ b/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs
-@@ -422,35 +422,60 @@ const profiler = function (event, instance = null, eventFn) {
-   }
- };
- 
+@@ -28,35 +28,60 @@ function noSideEffects(fn) {
+   }.toString();
+ }
+
 -var ProfilerEvent;
 -(function (ProfilerEvent) {
 -  ProfilerEvent[ProfilerEvent["TemplateCreateStart"] = 0] = "TemplateCreateStart";
@@ -89,13 +89,13 @@ index 829e0d0..7115a94 100755
 +ProfilerEvent[ProfilerEvent.DynamicComponentEnd] = 'DynamicComponentEnd';
 +ProfilerEvent[ProfilerEvent.HostBindingsUpdateStart] = 'HostBindingsUpdateStart';
 +ProfilerEvent[ProfilerEvent.HostBindingsUpdateEnd] = 'HostBindingsUpdateEnd';
- 
- function registerPreOrderHooks(directiveIndex, directiveDef, tView) {
-   ngDevMode && assertFirstCreatePass(tView);
-@@ -1440,12 +1465,14 @@ function isI18nInSkipHydrationBlock(parentTNode) {
+
+ class SimpleChange {
+   previousValue;
+@@ -1585,12 +1610,14 @@ function isI18nInSkipHydrationBlock(parentTNode) {
    return hasInSkipHydrationBlockFlag(parentTNode) || hasSkipHydrationAttrOnTNode(parentTNode) || isInSkipHydrationBlock(parentTNode);
  }
- 
+
 -var ChangeDetectionStrategy;
 -(function (ChangeDetectionStrategy) {
 -  ChangeDetectionStrategy[ChangeDetectionStrategy["OnPush"] = 0] = "OnPush";
@@ -110,10 +110,10 @@ index 829e0d0..7115a94 100755
 +ChangeDetectionStrategy[ChangeDetectionStrategy.OnPush] = 'OnPush';
 +ChangeDetectionStrategy[ChangeDetectionStrategy.Eager] = 'Eager';
 +ChangeDetectionStrategy[ChangeDetectionStrategy.Default] = 'Default';
- 
+
  const TRACKED_LVIEWS = new Map();
  let uniqueIdCounter = 0;
-@@ -1789,16 +1816,18 @@ function getDirectives(node) {
+@@ -1985,16 +2012,18 @@ function getDirectives(node) {
    }
    return context.directives === null ? [] : [...context.directives];
  }
@@ -140,9 +140,9 @@ index 829e0d0..7115a94 100755
 +AcxViewEncapsulation[AcxViewEncapsulation.Emulated] = 'Emulated';
 +AcxViewEncapsulation[AcxViewEncapsulation.None] = 'None';
  function getDirectiveMetadata$1(directiveOrComponentInstance) {
-   const {
-     constructor
-@@ -2431,12 +2460,14 @@ function processTextNodeMarkersBeforeHydration(node) {
+   if (!directiveOrComponentInstance) {
+     return null;
+@@ -2532,12 +2561,14 @@ function processTextNodeMarkersBeforeHydration(node) {
      }
    }
  }
@@ -163,10 +163,10 @@ index 829e0d0..7115a94 100755
  const HYDRATION_INFO_KEY = '__ngDebugHydrationInfo__';
  function patchHydrationInfo(node, info) {
    node[HYDRATION_INFO_KEY] = info;
-@@ -2759,13 +2790,16 @@ function executeContentQueries(tView, tNode, lView) {
+@@ -2860,13 +2891,16 @@ function executeContentQueries(tView, tNode, lView) {
    }
  }
- 
+
 -var ViewEncapsulation;
 -(function (ViewEncapsulation) {
 -  ViewEncapsulation[ViewEncapsulation["Emulated"] = 0] = "Emulated";
@@ -184,13 +184,49 @@ index 829e0d0..7115a94 100755
 +ViewEncapsulation[ViewEncapsulation.None] = 'None';
 +ViewEncapsulation[ViewEncapsulation.ShadowDom] = 'ShadowDom';
 +ViewEncapsulation[ViewEncapsulation.ExperimentalIsolatedShadowDom] = 'ExperimentalIsolatedShadowDom';
- 
- const CUSTOM_ELEMENTS_SCHEMA = {
-   name: 'custom-elements'
-@@ -4019,12 +4053,14 @@ function selectIndexInternal(tView, lView, index, checkNoChangesMode) {
+
+ class SafeValueImpl {
+   changingThisBreaksApplicationSecurity;
+@@ -3999,11 +4033,12 @@ const NO_CHANGE = typeof ngDevMode === 'undefined' || ngDevMode ? {
+   __brand__: 'NO_CHANGE'
+ } : {};
+
+-var RendererStyleFlags2;
+-(function (RendererStyleFlags2) {
+-  RendererStyleFlags2[RendererStyleFlags2["Important"] = 1] = "Important";
+-  RendererStyleFlags2[RendererStyleFlags2["DashCase"] = 2] = "DashCase";
+-})(RendererStyleFlags2 || (RendererStyleFlags2 = {}));
++const RendererStyleFlags2 = {
++  Important: 1,
++  DashCase: 2
++};
++RendererStyleFlags2[RendererStyleFlags2.Important] = 'Important';
++RendererStyleFlags2[RendererStyleFlags2.DashCase] = 'DashCase';
+
+ let _icuContainerIterate;
+ function icuContainerIterate(tIcuContainerNode, lView) {
+@@ -4352,11 +4387,12 @@ function leaveAnimationFunctionCleanup(lView, tNode, nativeElement, resolvers, c
+   clearLViewNodeAnimationResolvers(lView, tNode);
+ }
+
+-var TracingAction;
+-(function (TracingAction) {
+-  TracingAction[TracingAction["CHANGE_DETECTION"] = 0] = "CHANGE_DETECTION";
+-  TracingAction[TracingAction["AFTER_NEXT_RENDER"] = 1] = "AFTER_NEXT_RENDER";
+-})(TracingAction || (TracingAction = {}));
++const TracingAction = {
++  CHANGE_DETECTION: 0,
++  AFTER_NEXT_RENDER: 1
++};
++TracingAction[TracingAction.CHANGE_DETECTION] = 'CHANGE_DETECTION';
++TracingAction[TracingAction.AFTER_NEXT_RENDER] = 'AFTER_NEXT_RENDER';
+ const TracingService = new InjectionToken(typeof ngDevMode !== 'undefined' && ngDevMode ? 'TracingService' : '');
+
+ const markedFeatures = new Set();
+@@ -5529,12 +5565,14 @@ function selectIndexInternal(tView, lView, index, checkNoChangesMode) {
    setSelectedIndex(index);
  }
- 
+
 -var InputFlags;
 -(function (InputFlags) {
 -  InputFlags[InputFlags["None"] = 0] = "None";
@@ -205,49 +241,34 @@ index 829e0d0..7115a94 100755
 +InputFlags[InputFlags.None] = 'None';
 +InputFlags[InputFlags.SignalBased] = 'SignalBased';
 +InputFlags[InputFlags.HasDecoratorInputTransform] = 'HasDecoratorInputTransform';
- 
+
  function writeToDirectiveInput(def, instance, publicName, value) {
    const prevConsumer = setActiveConsumer(null);
-@@ -4058,11 +4094,12 @@ function writeToDirectiveInput(def, instance, publicName, value) {
-   }
- }
- 
--var RendererStyleFlags2;
--(function (RendererStyleFlags2) {
--  RendererStyleFlags2[RendererStyleFlags2["Important"] = 1] = "Important";
--  RendererStyleFlags2[RendererStyleFlags2["DashCase"] = 2] = "DashCase";
--})(RendererStyleFlags2 || (RendererStyleFlags2 = {}));
-+const RendererStyleFlags2 = {
-+  Important: 1,
-+  DashCase: 2
+@@ -9428,12 +9466,14 @@ const DEFAULT_CURRENCY_CODE = new InjectionToken(typeof ngDevMode !== 'undefined
+ });
+ const TRANSLATIONS = new InjectionToken(typeof ngDevMode !== 'undefined' && ngDevMode ? 'Translations' : '');
+ const TRANSLATIONS_FORMAT = new InjectionToken(typeof ngDevMode !== 'undefined' && ngDevMode ? 'TranslationsFormat' : '');
+-var MissingTranslationStrategy;
+-(function (MissingTranslationStrategy) {
+-  MissingTranslationStrategy[MissingTranslationStrategy["Error"] = 0] = "Error";
+-  MissingTranslationStrategy[MissingTranslationStrategy["Warning"] = 1] = "Warning";
+-  MissingTranslationStrategy[MissingTranslationStrategy["Ignore"] = 2] = "Ignore";
+-})(MissingTranslationStrategy || (MissingTranslationStrategy = {}));
++const MissingTranslationStrategy = {
++  Error: 0,
++  Warning: 1,
++  Ignore: 2
 +};
-+RendererStyleFlags2[RendererStyleFlags2.Important] = 'Important';
-+RendererStyleFlags2[RendererStyleFlags2.DashCase] = 'DashCase';
- 
- let _icuContainerIterate;
- function icuContainerIterate(tIcuContainerNode, lView) {
-@@ -4350,11 +4387,12 @@ function determineLongestAnimationFromElementAnimations(el, animationsMap, anima
- }
- const allLeavingAnimations = new Set();
- 
--var TracingAction;
--(function (TracingAction) {
--  TracingAction[TracingAction["CHANGE_DETECTION"] = 0] = "CHANGE_DETECTION";
--  TracingAction[TracingAction["AFTER_NEXT_RENDER"] = 1] = "AFTER_NEXT_RENDER";
--})(TracingAction || (TracingAction = {}));
-+const TracingAction = {
-+  CHANGE_DETECTION: 0,
-+  AFTER_NEXT_RENDER: 1
-+};
-+TracingAction[TracingAction.CHANGE_DETECTION] = 'CHANGE_DETECTION';
-+TracingAction[TracingAction.AFTER_NEXT_RENDER] = 'AFTER_NEXT_RENDER';
- const TracingService = new InjectionToken(typeof ngDevMode !== 'undefined' && ngDevMode ? 'TracingService' : '');
- 
- const markedFeatures = new Set();
-@@ -10375,26 +10413,32 @@ function enableLocateOrCreateContainerAnchorImpl() {
++MissingTranslationStrategy[MissingTranslationStrategy.Error] = 'Error';
++MissingTranslationStrategy[MissingTranslationStrategy.Warning] = 'Warning';
++MissingTranslationStrategy[MissingTranslationStrategy.Ignore] = 'Ignore';
+
+ const shadowRootSupported = typeof ShadowRoot !== 'undefined';
+ const documentSupported = typeof Document !== 'undefined';
+@@ -11407,26 +11447,32 @@ function enableLocateOrCreateContainerAnchorImpl() {
    _locateOrCreateContainerAnchor = locateOrCreateContainerAnchorImpl;
  }
- 
+
 -var DeferDependenciesLoadingState;
 -(function (DeferDependenciesLoadingState) {
 -  DeferDependenciesLoadingState[DeferDependenciesLoadingState["NOT_STARTED"] = 0] = "NOT_STARTED";
@@ -295,7 +316,7 @@ index 829e0d0..7115a94 100755
  const NEXT_DEFER_BLOCK_STATE = 0;
  const DEFER_BLOCK_STATE = 1;
  const STATE_IS_FROZEN_UNTIL = 2;
-@@ -10405,11 +10449,12 @@ const SSR_UNIQUE_ID = 6;
+@@ -11437,11 +11483,12 @@ const SSR_UNIQUE_ID = 6;
  const SSR_BLOCK_STATE = 7;
  const ON_COMPLETE_FNS = 8;
  const HYDRATE_TRIGGER_CLEANUP_FNS = 9;
@@ -310,88 +331,28 @@ index 829e0d0..7115a94 100755
 +};
 +DeferBlockBehavior[DeferBlockBehavior.Manual] = 'Manual';
 +DeferBlockBehavior[DeferBlockBehavior.Playthrough] = 'Playthrough';
- 
+
  function storeTriggerCleanupFn(type, lDetails, cleanupFn) {
    const key = getCleanupFnKeyByType(type);
-@@ -14479,31 +14524,52 @@ function getLocaleData(normalizedLocale) {
- function unregisterAllLocaleData() {
-   LOCALE_DATA = Object.create(null);
+@@ -12201,11 +12248,12 @@ function detectChanges(component) {
+   detectChangesInternal(view);
  }
--var LocaleDataIndex;
--(function (LocaleDataIndex) {
--  LocaleDataIndex[LocaleDataIndex["LocaleId"] = 0] = "LocaleId";
--  LocaleDataIndex[LocaleDataIndex["DayPeriodsFormat"] = 1] = "DayPeriodsFormat";
--  LocaleDataIndex[LocaleDataIndex["DayPeriodsStandalone"] = 2] = "DayPeriodsStandalone";
--  LocaleDataIndex[LocaleDataIndex["DaysFormat"] = 3] = "DaysFormat";
--  LocaleDataIndex[LocaleDataIndex["DaysStandalone"] = 4] = "DaysStandalone";
--  LocaleDataIndex[LocaleDataIndex["MonthsFormat"] = 5] = "MonthsFormat";
--  LocaleDataIndex[LocaleDataIndex["MonthsStandalone"] = 6] = "MonthsStandalone";
--  LocaleDataIndex[LocaleDataIndex["Eras"] = 7] = "Eras";
--  LocaleDataIndex[LocaleDataIndex["FirstDayOfWeek"] = 8] = "FirstDayOfWeek";
--  LocaleDataIndex[LocaleDataIndex["WeekendRange"] = 9] = "WeekendRange";
--  LocaleDataIndex[LocaleDataIndex["DateFormat"] = 10] = "DateFormat";
--  LocaleDataIndex[LocaleDataIndex["TimeFormat"] = 11] = "TimeFormat";
--  LocaleDataIndex[LocaleDataIndex["DateTimeFormat"] = 12] = "DateTimeFormat";
--  LocaleDataIndex[LocaleDataIndex["NumberSymbols"] = 13] = "NumberSymbols";
--  LocaleDataIndex[LocaleDataIndex["NumberFormats"] = 14] = "NumberFormats";
--  LocaleDataIndex[LocaleDataIndex["CurrencyCode"] = 15] = "CurrencyCode";
--  LocaleDataIndex[LocaleDataIndex["CurrencySymbol"] = 16] = "CurrencySymbol";
--  LocaleDataIndex[LocaleDataIndex["CurrencyName"] = 17] = "CurrencyName";
--  LocaleDataIndex[LocaleDataIndex["Currencies"] = 18] = "Currencies";
--  LocaleDataIndex[LocaleDataIndex["Directionality"] = 19] = "Directionality";
--  LocaleDataIndex[LocaleDataIndex["PluralCase"] = 20] = "PluralCase";
--  LocaleDataIndex[LocaleDataIndex["ExtraData"] = 21] = "ExtraData";
--})(LocaleDataIndex || (LocaleDataIndex = {}));
-+const LocaleDataIndex = {
-+  LocaleId: 0,
-+  DayPeriodsFormat: 1,
-+  DayPeriodsStandalone: 2,
-+  DaysFormat: 3,
-+  DaysStandalone: 4,
-+  MonthsFormat: 5,
-+  MonthsStandalone: 6,
-+  Eras: 7,
-+  FirstDayOfWeek: 8,
-+  WeekendRange: 9,
-+  DateFormat: 10,
-+  TimeFormat: 11,
-+  DateTimeFormat: 12,
-+  NumberSymbols: 13,
-+  NumberFormats: 14,
-+  CurrencyCode: 15,
-+  CurrencySymbol: 16,
-+  CurrencyName: 17,
-+  Currencies: 18,
-+  Directionality: 19,
-+  PluralCase: 20,
-+  ExtraData: 21
+
+-var ControlFlowBlockType;
+-(function (ControlFlowBlockType) {
+-  ControlFlowBlockType[ControlFlowBlockType["Defer"] = 0] = "Defer";
+-  ControlFlowBlockType[ControlFlowBlockType["For"] = 1] = "For";
+-})(ControlFlowBlockType || (ControlFlowBlockType = {}));
++const ControlFlowBlockType = {
++  Defer: 0,
++  For: 1
 +};
-+LocaleDataIndex[LocaleDataIndex.LocaleId] = 'LocaleId';
-+LocaleDataIndex[LocaleDataIndex.DayPeriodsFormat] = 'DayPeriodsFormat';
-+LocaleDataIndex[LocaleDataIndex.DayPeriodsStandalone] = 'DayPeriodsStandalone';
-+LocaleDataIndex[LocaleDataIndex.DaysFormat] = 'DaysFormat';
-+LocaleDataIndex[LocaleDataIndex.DaysStandalone] = 'DaysStandalone';
-+LocaleDataIndex[LocaleDataIndex.MonthsFormat] = 'MonthsFormat';
-+LocaleDataIndex[LocaleDataIndex.MonthsStandalone] = 'MonthsStandalone';
-+LocaleDataIndex[LocaleDataIndex.Eras] = 'Eras';
-+LocaleDataIndex[LocaleDataIndex.FirstDayOfWeek] = 'FirstDayOfWeek';
-+LocaleDataIndex[LocaleDataIndex.WeekendRange] = 'WeekendRange';
-+LocaleDataIndex[LocaleDataIndex.DateFormat] = 'DateFormat';
-+LocaleDataIndex[LocaleDataIndex.TimeFormat] = 'TimeFormat';
-+LocaleDataIndex[LocaleDataIndex.DateTimeFormat] = 'DateTimeFormat';
-+LocaleDataIndex[LocaleDataIndex.NumberSymbols] = 'NumberSymbols';
-+LocaleDataIndex[LocaleDataIndex.NumberFormats] = 'NumberFormats';
-+LocaleDataIndex[LocaleDataIndex.CurrencyCode] = 'CurrencyCode';
-+LocaleDataIndex[LocaleDataIndex.CurrencySymbol] = 'CurrencySymbol';
-+LocaleDataIndex[LocaleDataIndex.CurrencyName] = 'CurrencyName';
-+LocaleDataIndex[LocaleDataIndex.Currencies] = 'Currencies';
-+LocaleDataIndex[LocaleDataIndex.Directionality] = 'Directionality';
-+LocaleDataIndex[LocaleDataIndex.PluralCase] = 'PluralCase';
-+LocaleDataIndex[LocaleDataIndex.ExtraData] = 'ExtraData';
- function normalizeLocale(locale) {
-   return locale.toLowerCase().replace(/_/g, '-');
- }
-@@ -14523,12 +14589,14 @@ const ELEMENT_MARKER = {
++ControlFlowBlockType[ControlFlowBlockType.Defer] = 'Defer';
++ControlFlowBlockType[ControlFlowBlockType.For] = 'For';
+
+ function getControlFlowBlocks(node) {
+   const lView = getLContext(node)?.lView;
+@@ -16001,12 +16049,14 @@ const ELEMENT_MARKER = {
  const ICU_MARKER = {
    marker: 'ICU'
  };
@@ -409,38 +370,17 @@ index 829e0d0..7115a94 100755
 +I18nCreateOpCode[I18nCreateOpCode.SHIFT] = 'SHIFT';
 +I18nCreateOpCode[I18nCreateOpCode.APPEND_EAGERLY] = 'APPEND_EAGERLY';
 +I18nCreateOpCode[I18nCreateOpCode.COMMENT] = 'COMMENT';
- 
- let LOCALE_ID$1 = DEFAULT_LOCALE_ID;
- function setLocaleId(localeId) {
-@@ -18431,12 +18499,14 @@ const DEFAULT_CURRENCY_CODE = new InjectionToken(typeof ngDevMode !== 'undefined
- });
- const TRANSLATIONS = new InjectionToken(typeof ngDevMode !== 'undefined' && ngDevMode ? 'Translations' : '');
- const TRANSLATIONS_FORMAT = new InjectionToken(typeof ngDevMode !== 'undefined' && ngDevMode ? 'TranslationsFormat' : '');
--var MissingTranslationStrategy;
--(function (MissingTranslationStrategy) {
--  MissingTranslationStrategy[MissingTranslationStrategy["Error"] = 0] = "Error";
--  MissingTranslationStrategy[MissingTranslationStrategy["Warning"] = 1] = "Warning";
--  MissingTranslationStrategy[MissingTranslationStrategy["Ignore"] = 2] = "Ignore";
--})(MissingTranslationStrategy || (MissingTranslationStrategy = {}));
-+const MissingTranslationStrategy = {
-+  Error: 0,
-+  Warning: 1,
-+  Ignore: 2
-+};
-+MissingTranslationStrategy[MissingTranslationStrategy.Error] = 'Error';
-+MissingTranslationStrategy[MissingTranslationStrategy.Warning] = 'Warning';
-+MissingTranslationStrategy[MissingTranslationStrategy.Ignore] = 'Ignore';
- 
- class DebugEventListener {
-   name;
-diff --git a/node_modules/@angular/core/fesm2022/_effect-chunk2.mjs b/node_modules/@angular/core/fesm2022/_effect-chunk2.mjs
-index 7d154a2..91f5ddd 100755
---- a/node_modules/@angular/core/fesm2022/_effect-chunk2.mjs
-+++ b/node_modules/@angular/core/fesm2022/_effect-chunk2.mjs
-@@ -1642,16 +1642,22 @@ function assertNodeInjector(lView, injectorIndex) {
+
+ let changeMask = 0b0;
+ let changeMaskCounter = 0;
+diff --git a/node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs b/node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs
+index d219e88..1cd38be 100755
+--- a/node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs
++++ b/node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs
+@@ -1638,16 +1638,22 @@ function assertNodeInjector(lView, injectorIndex) {
    assertNumber(lView[injectorIndex + 8], 'injectorIndex should point to parent injector');
  }
- 
+
 -var SecurityContext;
 -(function (SecurityContext) {
 -  SecurityContext[SecurityContext["NONE"] = 0] = "NONE";
@@ -470,7 +410,7 @@ index 7d154a2..91f5ddd 100755
  let _SECURITY_SCHEMA;
  const SVG_NAMESPACE = 'svg';
  const MATH_ML_NAMESPACE = 'math';
-@@ -1849,12 +1855,14 @@ const instructionState = {
+@@ -1873,12 +1879,14 @@ const instructionState = {
    bindingsEnabled: true,
    skipHydrationRootTNode: null
  };
@@ -492,13 +432,34 @@ index 7d154a2..91f5ddd 100755
  let _isRefreshingViews = false;
  function getElementDepthCount() {
 diff --git a/node_modules/@angular/core/fesm2022/core.mjs b/node_modules/@angular/core/fesm2022/core.mjs
-index 2e36a00..6547741 100755
+index 9782cfa..da32455 100755
 --- a/node_modules/@angular/core/fesm2022/core.mjs
 +++ b/node_modules/@angular/core/fesm2022/core.mjs
-@@ -57,34 +57,45 @@ function createInputSignal(initialValue, options) {
+@@ -46,12 +46,14 @@ function createInputSignal(initialValue, options) {
    return inputValueFn;
  }
- 
+
+-var Framework;
+-(function (Framework) {
+-  Framework["Angular"] = "angular";
+-  Framework["ACX"] = "acx";
+-  Framework["Wiz"] = "wiz";
+-})(Framework || (Framework = {}));
++const Framework = {
++  Angular: "angular",
++  ACX: "acx",
++  Wiz: "wiz"
++};
++Framework[Framework.Angular] = "angular";
++Framework[Framework.ACX] = "acx";
++Framework[Framework.Wiz] = "wiz";
+
+ class HostAttributeToken {
+   attributeName;
+@@ -134,28 +136,38 @@ function onIdle(options) {
+   return promise;
+ }
+
 -var FactoryTarget;
 -(function (FactoryTarget) {
 -  FactoryTarget[FactoryTarget["Directive"] = 0] = "Directive";
@@ -506,6 +467,7 @@ index 2e36a00..6547741 100755
 -  FactoryTarget[FactoryTarget["Injectable"] = 2] = "Injectable";
 -  FactoryTarget[FactoryTarget["Pipe"] = 3] = "Pipe";
 -  FactoryTarget[FactoryTarget["NgModule"] = 4] = "NgModule";
+-  FactoryTarget[FactoryTarget["Service"] = 5] = "Service";
 -})(FactoryTarget || (FactoryTarget = {}));
 -var R3TemplateDependencyKind;
 -(function (R3TemplateDependencyKind) {
@@ -525,13 +487,15 @@ index 2e36a00..6547741 100755
 +  Component: 1,
 +  Injectable: 2,
 +  Pipe: 3,
-+  NgModule: 4
++  NgModule: 4,
++  Service: 5
 +};
 +FactoryTarget[FactoryTarget.Directive] = 'Directive';
 +FactoryTarget[FactoryTarget.Component] = 'Component';
 +FactoryTarget[FactoryTarget.Injectable] = 'Injectable';
 +FactoryTarget[FactoryTarget.Pipe] = 'Pipe';
 +FactoryTarget[FactoryTarget.NgModule] = 'NgModule';
++FactoryTarget[FactoryTarget.Service] = 'Service';
 +const R3TemplateDependencyKind = {
 +  Directive: 0,
 +  Pipe: 1,
@@ -550,25 +514,10 @@ index 2e36a00..6547741 100755
 +ViewEncapsulation[ViewEncapsulation.None] = 'None';
 +ViewEncapsulation[ViewEncapsulation.ShadowDom] = 'ShadowDom';
 +ViewEncapsulation[ViewEncapsulation.ExperimentalIsolatedShadowDom] = 'ExperimentalIsolatedShadowDom';
- 
--var Framework;
--(function (Framework) {
--  Framework["Angular"] = "angular";
--  Framework["ACX"] = "acx";
--  Framework["Wiz"] = "wiz";
--})(Framework || (Framework = {}));
-+const Framework = {
-+  Angular: "angular",
-+  ACX: "acx",
-+  Wiz: "wiz"
-+};
-+Framework[Framework.Angular] = "angular";
-+Framework[Framework.ACX] = "acx";
-+Framework[Framework.Wiz] = "wiz";
- 
- class HostAttributeToken {
-   attributeName;
-@@ -791,19 +802,19 @@ function createPlatform(injector) {
+
+ function output(opts) {
+   ngDevMode && assertInInjectionContext(output);
+@@ -2364,19 +2376,19 @@ function createPlatform(injector) {
  function createPlatformFactory(parentPlatformFactory, name, providers = []) {
    const desc = `Platform: ${name}`;
    const marker = new InjectionToken(desc);
@@ -591,7 +540,7 @@ index 2e36a00..6547741 100755
    return Injector.create({
      name,
      providers: [{
-@@ -812,7 +823,8 @@ function createPlatformInjector(providers = [], name) {
+@@ -2385,7 +2397,8 @@ function createPlatformInjector(providers = [], name) {
      }, {
        provide: PLATFORM_DESTROY_LISTENERS,
        useValue: new Set([() => _platformInjector = null])
@@ -602,13 +551,13 @@ index 2e36a00..6547741 100755
  }
  function assertPlatform(requiredToken) {
 diff --git a/node_modules/@angular/core/fesm2022/primitives-event-dispatch.mjs b/node_modules/@angular/core/fesm2022/primitives-event-dispatch.mjs
-index 40aafad..e15d57b 100755
+index 07a2d5a..f7ca178 100755
 --- a/node_modules/@angular/core/fesm2022/primitives-event-dispatch.mjs
 +++ b/node_modules/@angular/core/fesm2022/primitives-event-dispatch.mjs
 @@ -443,10 +443,10 @@ class ActionResolver {
    }
  }
- 
+
 -var Restriction;
 -(function (Restriction) {
 -  Restriction[Restriction["I_AM_THE_JSACTION_FRAMEWORK"] = 0] = "I_AM_THE_JSACTION_FRAMEWORK";
@@ -617,17 +566,17 @@ index 40aafad..e15d57b 100755
 +  I_AM_THE_JSACTION_FRAMEWORK: 0
 +};
 +Restriction[Restriction.I_AM_THE_JSACTION_FRAMEWORK] = 'I_AM_THE_JSACTION_FRAMEWORK';
- 
+
  class Dispatcher {
    dispatchDelegate;
 diff --git a/node_modules/@angular/core/fesm2022/testing.mjs b/node_modules/@angular/core/fesm2022/testing.mjs
-index 9fddace..e56110f 100755
+index 9bb4781..1b276ab 100755
 --- a/node_modules/@angular/core/fesm2022/testing.mjs
 +++ b/node_modules/@angular/core/fesm2022/testing.mjs
-@@ -497,11 +497,12 @@ class NgModuleResolver extends OverrideResolver {
+@@ -521,11 +521,12 @@ class NgModuleResolver extends OverrideResolver {
    }
  }
- 
+
 -var TestingModuleOverride;
 -(function (TestingModuleOverride) {
 -  TestingModuleOverride[TestingModuleOverride["DECLARATION"] = 0] = "DECLARATION";
@@ -642,11 +591,11 @@ index 9fddace..e56110f 100755
  function isTestingModuleOverride(value) {
    return value === TestingModuleOverride.DECLARATION || value === TestingModuleOverride.OVERRIDE_TEMPLATE;
  }
-diff --git a/node_modules/@angular/core/types/_discovery-chunk.d.ts b/node_modules/@angular/core/types/_discovery-chunk.d.ts
-index 47b068e..a8808f3 100755
---- a/node_modules/@angular/core/types/_discovery-chunk.d.ts
-+++ b/node_modules/@angular/core/types/_discovery-chunk.d.ts
-@@ -6319,7 +6319,7 @@ declare abstract class ComponentFactory<C> {
+diff --git a/node_modules/@angular/core/types/_debug_node-chunk.d.ts b/node_modules/@angular/core/types/_debug_node-chunk.d.ts
+index f2498a5..c204307 100755
+--- a/node_modules/@angular/core/types/_debug_node-chunk.d.ts
++++ b/node_modules/@angular/core/types/_debug_node-chunk.d.ts
+@@ -5502,7 +5502,7 @@ declare function twoWayBinding(publicName: string, value: WritableSignal<unknown
   *
   * @publicApi
   */
@@ -655,7 +604,7 @@ index 47b068e..a8808f3 100755
      /**
       * Creates an instance of this class that can
       * deliver events synchronously or asynchronously.
-@@ -6332,9 +6332,10 @@ interface EventEmitter<T> extends Subject<T>, OutputRef<T> {
+@@ -5515,9 +5515,10 @@ interface EventEmitter<T> extends Subject<T>, OutputRef<T> {
       * Emits an event containing a given value.
       * @param value The value to emit.
       */
@@ -667,7 +616,7 @@ index 47b068e..a8808f3 100755
       * @param next When supplied, a custom handler for emitted events.
       * @param error When supplied, a custom handler for an error notification from this emitter.
       * @param complete When supplied, a custom handler for a completion notification from this
-@@ -6343,6 +6344,7 @@ interface EventEmitter<T> extends Subject<T>, OutputRef<T> {
+@@ -5526,6 +5527,7 @@ interface EventEmitter<T> extends Subject<T>, OutputRef<T> {
      subscribe(next?: (value: T) => void, error?: (error: any) => void, complete?: () => void): Subscription;
      /**
       * Registers handlers for events emitted by this instance.
@@ -675,7 +624,7 @@ index 47b068e..a8808f3 100755
       * @param observerOrNext When supplied, a custom handler for emitted events, or an observer
       *     object.
       * @param error When supplied, a custom handler for an error notification from this emitter.
-@@ -6355,7 +6357,7 @@ interface EventEmitter<T> extends Subject<T>, OutputRef<T> {
+@@ -5538,7 +5540,7 @@ interface EventEmitter<T> extends Subject<T>, OutputRef<T> {
   * @publicApi
   */
  declare const EventEmitter: {
@@ -685,10 +634,10 @@ index 47b068e..a8808f3 100755
      readonly prototype: EventEmitter<any>;
  };
 diff --git a/node_modules/@angular/core/types/core.d.ts b/node_modules/@angular/core/types/core.d.ts
-index 89b4831..adc59bd 100755
+index aa4c6e7..5e2d802 100755
 --- a/node_modules/@angular/core/types/core.d.ts
 +++ b/node_modules/@angular/core/types/core.d.ts
-@@ -3799,7 +3799,7 @@ declare function createPlatform(injector: Injector): PlatformRef;
+@@ -9332,7 +9332,7 @@ declare function createPlatform(injector: Injector): PlatformRef;
   *
   * @publicApi
   */

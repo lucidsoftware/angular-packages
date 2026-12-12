@@ -1,11 +1,11 @@
 diff --git a/node_modules/@angular/common/fesm2022/_common_module-chunk.mjs b/node_modules/@angular/common/fesm2022/_common_module-chunk.mjs
-index 0a648e6..05d98ee 100755
+index 0eaf6a9..4d2c503 100755
 --- a/node_modules/@angular/common/fesm2022/_common_module-chunk.mjs
 +++ b/node_modules/@angular/common/fesm2022/_common_module-chunk.mjs
 @@ -245,41 +245,56 @@ const CURRENCIES_EN = {
    "ZWD": [undefined, undefined, 0]
  };
- 
+
 -var NumberFormatStyle;
 -(function (NumberFormatStyle) {
 -  NumberFormatStyle[NumberFormatStyle["Decimal"] = 0] = "Decimal";
@@ -128,13 +128,13 @@ index 0a648e6..05d98ee 100755
    return _findLocaleData(locale)[_LocaleDataIndex.LocaleId];
  }
 diff --git a/node_modules/@angular/common/fesm2022/_module-chunk.mjs b/node_modules/@angular/common/fesm2022/_module-chunk.mjs
-index 979fd12..e70979c 100755
+index f1bb207..c944702 100755
 --- a/node_modules/@angular/common/fesm2022/_module-chunk.mjs
 +++ b/node_modules/@angular/common/fesm2022/_module-chunk.mjs
-@@ -611,15 +611,20 @@ class HttpRequest {
+@@ -618,15 +618,20 @@ class HttpRequest {
    }
  }
- 
+
 -var HttpEventType;
 -(function (HttpEventType) {
 -  HttpEventType[HttpEventType["Sent"] = 0] = "Sent";
@@ -161,7 +161,7 @@ index 979fd12..e70979c 100755
  class HttpResponseBase {
    headers;
    status;
-@@ -689,72 +694,134 @@ class HttpErrorResponse extends HttpResponseBase {
+@@ -696,72 +701,134 @@ class HttpErrorResponse extends HttpResponseBase {
  }
  const HTTP_STATUS_CODE_OK = 200;
  const HTTP_STATUS_CODE_NO_CONTENT = 204;
@@ -359,13 +359,13 @@ index 979fd12..e70979c 100755
 +HttpStatusCode[HttpStatusCode.LoopDetected] = 'LoopDetected';
 +HttpStatusCode[HttpStatusCode.NotExtended] = 'NotExtended';
 +HttpStatusCode[HttpStatusCode.NetworkAuthenticationRequired] = 'NetworkAuthenticationRequired';
- 
+
  const XSSI_PREFIX$1 = /^\)\]\}',?\n/;
- const FETCH_BACKEND = new InjectionToken(typeof ngDevMode === 'undefined' || ngDevMode ? 'FETCH_BACKEND' : '');
-@@ -1964,16 +2031,22 @@ i0.ɵɵngDeclareClassMetadata({
+ const DEFAULT_SSR_MAX_RESPONSE_BODY_SIZE = 1024 * 1024;
+@@ -2041,17 +2108,24 @@ i0.ɵɵngDeclareClassMetadata({
    }]
  });
- 
+
 -var HttpFeatureKind;
 -(function (HttpFeatureKind) {
 -  HttpFeatureKind[HttpFeatureKind["Interceptors"] = 0] = "Interceptors";
@@ -375,6 +375,7 @@ index 979fd12..e70979c 100755
 -  HttpFeatureKind[HttpFeatureKind["JsonpSupport"] = 4] = "JsonpSupport";
 -  HttpFeatureKind[HttpFeatureKind["RequestsMadeViaParent"] = 5] = "RequestsMadeViaParent";
 -  HttpFeatureKind[HttpFeatureKind["Fetch"] = 6] = "Fetch";
+-  HttpFeatureKind[HttpFeatureKind["Xhr"] = 7] = "Xhr";
 -})(HttpFeatureKind || (HttpFeatureKind = {}));
 +const HttpFeatureKind = {
 +  Interceptors: 0,
@@ -383,7 +384,8 @@ index 979fd12..e70979c 100755
 +  NoXsrfProtection: 3,
 +  JsonpSupport: 4,
 +  RequestsMadeViaParent: 5,
-+  Fetch: 6
++  Fetch: 6,
++  Xhr: 7
 +};
 +HttpFeatureKind[HttpFeatureKind.Interceptors] = 'Interceptors';
 +HttpFeatureKind[HttpFeatureKind.LegacyInterceptors] = 'LegacyInterceptors';
@@ -392,6 +394,7 @@ index 979fd12..e70979c 100755
 +HttpFeatureKind[HttpFeatureKind.JsonpSupport] = 'JsonpSupport';
 +HttpFeatureKind[HttpFeatureKind.RequestsMadeViaParent] = 'RequestsMadeViaParent';
 +HttpFeatureKind[HttpFeatureKind.Fetch] = 'Fetch';
++HttpFeatureKind[HttpFeatureKind.Xhr] = 'Xhr';
  function makeHttpFeature(kind, providers) {
    return {
      ɵkind: kind,

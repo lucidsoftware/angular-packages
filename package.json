@@ -1,18 +1,19 @@
 {
   "devDependencies": {
-    "@angular/common": "21.2.20",
-    "@angular/compiler": "21.2.20",
-    "@angular/compiler-cli": "21.2.20",
-    "@angular/core": "21.2.20",
-    "@angular/forms": "21.2.20",
-    "@angular/platform-browser": "21.2.20",
-    "@angular/platform-browser-dynamic": "21.2.20",
-    "@angular/router": "21.2.20",
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/compiler-cli": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/forms": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "@angular/platform-browser-dynamic": "22.3.3",
+    "@angular/router": "22.3.3",
     "patch-package": "6.4.7",
-    "rxjs": "^7.8.0"
+    "rxjs": "^7.8.0",
+    "typescript": "~6.0.3"
   },
   "scripts": {
     "postinstall": "./postinstall.sh",
-    "repackage": "npx yarn install && ./repackage.sh"
+    "repackage": "npx yarn install --frozen-lockfile --force && ./repackage.sh"
   }
 }

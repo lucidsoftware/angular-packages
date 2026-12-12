@@ -1,10 +1,10 @@
 diff --git a/node_modules/@angular/router/fesm2022/_router-chunk.mjs b/node_modules/@angular/router/fesm2022/_router-chunk.mjs
-index efff659..d9eefb8 100755
+index 613ce93..5ab9bc2 100755
 --- a/node_modules/@angular/router/fesm2022/_router-chunk.mjs
 +++ b/node_modules/@angular/router/fesm2022/_router-chunk.mjs
-@@ -943,26 +943,42 @@ function compare(path, params, segment) {
+@@ -1877,26 +1877,42 @@ function standardizeConfig(r) {
  }
- 
+
  const IMPERATIVE_NAVIGATION = 'imperative';
 -var EventType;
 -(function (EventType) {
@@ -65,7 +65,7 @@ index efff659..d9eefb8 100755
  class RouterEvent {
    id;
    url;
-@@ -995,19 +1011,24 @@ class NavigationEnd extends RouterEvent {
+@@ -1929,19 +1945,24 @@ class NavigationEnd extends RouterEvent {
      return `NavigationEnd(id: ${this.id}, url: '${this.url}', urlAfterRedirects: '${this.urlAfterRedirects}')`;
    }
  }

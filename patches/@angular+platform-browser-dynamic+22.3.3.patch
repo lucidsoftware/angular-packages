@@ -1,14 +1,14 @@
 diff --git a/node_modules/@angular/platform-browser-dynamic/types/platform-browser-dynamic.d.ts b/node_modules/@angular/platform-browser-dynamic/types/platform-browser-dynamic.d.ts
-index a734cfa..b8b5f6e 100755
+index 040de96..d4b1544 100755
 --- a/node_modules/@angular/platform-browser-dynamic/types/platform-browser-dynamic.d.ts
 +++ b/node_modules/@angular/platform-browser-dynamic/types/platform-browser-dynamic.d.ts
 @@ -4,7 +4,7 @@
   * License: MIT
   */
- 
+
 -import { Version, CompilerFactory, CompilerOptions, Compiler, StaticProvider, PlatformRef } from '@angular/core';
 +import { Version, CompilerFactory, CompilerOptions, Compiler, StaticProvider, PlatformRef, Injector } from '@angular/core';
- 
+
  /**
   * @module
 @@ -32,6 +32,6 @@ declare class JitCompilerFactory implements CompilerFactory {
@@ -17,20 +17,20 @@ index a734cfa..b8b5f6e 100755
   */
 -declare const platformBrowserDynamic: (extraProviders?: StaticProvider[]) => PlatformRef;
 +declare const platformBrowserDynamic: (extraProviders?: StaticProvider[], parentInjector?: Injector) => PlatformRef;
- 
+
  export { JitCompilerFactory, VERSION, platformBrowserDynamic };
 diff --git a/node_modules/@angular/platform-browser-dynamic/types/testing.d.ts b/node_modules/@angular/platform-browser-dynamic/types/testing.d.ts
-index cf4cac9..0f026ff 100755
+index 171f9f2..34b2ef6 100755
 --- a/node_modules/@angular/platform-browser-dynamic/types/testing.d.ts
 +++ b/node_modules/@angular/platform-browser-dynamic/types/testing.d.ts
 @@ -5,14 +5,14 @@
   */
- 
+
  import * as i0 from '@angular/core';
 -import { StaticProvider, PlatformRef } from '@angular/core';
 +import { StaticProvider, PlatformRef, Injector } from '@angular/core';
  import * as i1 from '@angular/platform-browser/testing';
- 
+
  /**
   * @deprecated Use the `platformBrowserTesting` function instead from `@angular/platform-browser/testing`.
   * In case you are not in a CLI app and rely on JIT compilation, you might also need to import `@angular/compiler`
